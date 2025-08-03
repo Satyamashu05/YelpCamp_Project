@@ -21,11 +21,16 @@ const userRoutes = require('./routes/user');
 const campgroundRoutes = require('./routes/campground');
 const reviewRoutes = require('./routes/review');
 const helmet = require('helmet');
-const db_url = process.env.DB_URL 
-const port = process.env.PORT || 3000
-mongoose.connect(db_url)
-    .then(() => console.log("Database connected"))
-    .catch((err) => console.log("Error connecting to mongoose,", err));
+const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/yelp-camp';
+const port = process.env.PORT || 3000;
+
+mongoose.connect(dbUrl)
+    .then(() => {
+        console.log("Database connected:", dbUrl.includes("mongodb+srv") ? "MongoDB Atlas" : "Local MongoDB");
+    })
+    .catch((err) => {
+        console.error("Error connecting to MongoDB:", err);
+    });
 
 const app = express();
 app.set('query parser', 'extended');
@@ -40,22 +45,22 @@ app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const store = MongoStore.create({
-    mongoUrl: 'mongodb://127.0.0.1:27017/yelp-camp',
+    mongoUrl: dbUrl,
     touchAfter: 24 * 60 * 60,
     crypto: {
-        secret: 'thisshouldbeabettersecret'
+        secret: process.env.SECRET || 'thisshouldbeabettersecret'
     }
 });
 
 const sessionConfig = {
+    store,
     name: 'session',
-    secret: "thisshouldbeabettersecret",
+    secret: process.env.SECRET || 'thisshouldbeabettersecret',
     resave: false,
     saveUninitialized: true,
     cookie: {
         httpOnly: true,
-        // Secure should only be enabled in production
-        // secure: process.env.NODE_ENV === 'production',
+        secure: process.env.NODE_ENV === 'production', // Only use secure in production
         expires: Date.now() + 1000 * 60 * 60 * 24 * 7,
         maxAge: 1000 * 60 * 60 * 24 * 7
     }
