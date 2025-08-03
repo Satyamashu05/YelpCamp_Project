@@ -1,8 +1,6 @@
-// if (process.env.NODE_ENV !== "production") {
-//     require('dotenv').config();
-// }
-require('dotenv').config();
-
+if (process.env.NODE_ENV !== "production") {
+    require('dotenv').config();
+}
 const express = require('express');
 const path = require('path');
 const mongoose = require('mongoose');
@@ -23,8 +21,9 @@ const userRoutes = require('./routes/user');
 const campgroundRoutes = require('./routes/campground');
 const reviewRoutes = require('./routes/review');
 const helmet = require('helmet');
-// const db_url = process.env.DB_URL
-mongoose.connect('mongodb://127.0.0.1:27017/yelp-camp')
+const db_url = process.env.DB_URL 
+const port = process.env.PORT || 3000
+mongoose.connect(db_url)
     .then(() => console.log("Database connected"))
     .catch((err) => console.log("Error connecting to mongoose,", err));
 
@@ -161,6 +160,4 @@ app.use((err, req, res, next) => {
     // res.send("Oh boy!! Something went wrong");
 })
 
-app.listen(3000, () => {
-    console.log("App is listening at port 3000..");
-})
+app.listen(port, () => console.log(`App is listening at port ${port}..`));
