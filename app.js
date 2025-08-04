@@ -21,13 +21,13 @@ const userRoutes = require('./routes/user');
 const campgroundRoutes = require('./routes/campground');
 const reviewRoutes = require('./routes/review');
 const helmet = require('helmet');
-const dbUrl = process.env.DB_URL;
+const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/yelp-camp';
 const port = process.env.PORT || 3000;
-console.log(dbUrl);
+
 // Connect to MongoDB
 const connectDB = async () => {
     try {
-        await mongoose.connect('mongodb+srv://new-user:RbtVtlhlhA3bFf4f@cluster0.auno869.mongodb.net/');
+        await mongoose.connect(dbUrl);
         console.log("Database connected:", dbUrl.includes("mongodb+srv") ? "MongoDB Atlas" : "Local MongoDB");
     } catch (err) {
         console.error("MongoDB connection error:", err);
