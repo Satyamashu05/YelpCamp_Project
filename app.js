@@ -24,13 +24,16 @@ const helmet = require('helmet');
 const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/yelp-camp';
 const port = process.env.PORT || 3000;
 
-mongoose.connect(dbUrl)
-    .then(() => {
+// Connect to MongoDB
+const connectDB = async () => {
+    try {
+        await mongoose.connect(dbUrl);
         console.log("Database connected:", dbUrl.includes("mongodb+srv") ? "MongoDB Atlas" : "Local MongoDB");
-    })
-    .catch((err) => {
-        console.error("Error connecting to MongoDB:", err);
-    });
+    } catch (err) {
+        console.error("MongoDB connection error:", err);
+        process.exit(1); // Exit if database connection fails
+    }
+};
 
 const app = express();
 app.set('query parser', 'extended');
@@ -45,11 +48,13 @@ app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const store = MongoStore.create({
-    mongoUrl: dbUrl,
+    mongoUrl: dbUrl
     touchAfter: 24 * 60 * 60,
     crypto: {
         secret: process.env.SECRET || 'thisshouldbeabettersecret'
-    }
+    },
+    ttl: 14 * 24 * 60 * 60, // = 14 days
+    autoRemove: 'native'     // Default
 });
 
 const sessionConfig = {
@@ -155,14 +160,31 @@ app.use('/', userRoutes);
 app.use('/campgrounds', campgroundRoutes);
 app.use('/campgrounds/:campid/reviews', reviewRoutes);
 
-app.all(/(.*)/, (req, res, next) => {
-    next(new ExpressError('Error 404!! Not found', 404));
+// 404 handler - must be after all other routes
+app.use((req, res, next) => {
+    next(new ExpressError('Page Not Found', 404));
 })
 
 app.use((err, req, res, next) => {
-    const { statusCode = 500, message = "Ohh!! Something went wrong" } = err;
+    if (res.headersSent) {
+        return next(err);
+    }
+    const { statusCode = 500 } = err;
+    if (!err.message) err.message = "Oh No, Something Went Wrong!";
     res.status(statusCode).render('error', { err });
-    // res.send("Oh boy!! Something went wrong");
-})
+});
 
-app.listen(port, () => console.log(`App is listening at port ${port}..`));
+// Start server only after database connection
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(port, () => {
+            console.log(`App is listening at port ${port}..`);
+        });
+    } catch (err) {
+        console.error("Failed to start server:", err);
+        process.exit(1);
+    }
+};
+
+startServer();
