@@ -48,7 +48,7 @@ app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const store = MongoStore.create({
-    mongoUrl: dbUrl
+    mongoUrl: dbUrl,
     touchAfter: 24 * 60 * 60,
     crypto: {
         secret: process.env.SECRET || 'thisshouldbeabettersecret'
