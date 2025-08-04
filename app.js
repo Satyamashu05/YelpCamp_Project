@@ -21,7 +21,7 @@ const userRoutes = require('./routes/user');
 const campgroundRoutes = require('./routes/campground');
 const reviewRoutes = require('./routes/review');
 const helmet = require('helmet');
-const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/yelp-camp';
+const dbUrl = process.env.DB_URL;
 const port = process.env.PORT || 3000;
 
 // Connect to MongoDB
