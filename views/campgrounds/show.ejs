@@ -60,14 +60,14 @@
         <div class="col-6">
             <% if(currentUser){ %>
                 <h2>Leave a Review</h2>
-                <form action="/campgrounds/<%=campground._id%>/reviews" method="POST" class="mb-3 validated-form"
+                <form action="/campgrounds/<%=campground._id%>/reviews" method="POST" class="mb-3 needs-validation"
                     novalidate>
                     <!-- <div class="mb-3">
                 <label class="form-label" for="rating">Rating</label>
                 <input class="form-range" type="range" min="1" max="5" name="review[rating]" id="rating">
             </div> -->
                     <fieldset class="starability-basic">
-                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked
+                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="0" checked
                             aria-label="No rating." />
                         <input type="radio" id="first-rate1" name="review[rating]" value="1" />
                         <label for="first-rate1" title="Terrible">1 star</label>
@@ -87,11 +87,14 @@
                         <div class="valid-feedback">
                             Looks good!
                         </div>
+                        <div class="invalid-feedback">
+                            Please enter your review text.
+                        </div>
                     </div>
                     <button class="btn btn-success">Submit</button>
                 </form>
                 <% } %>
-                <h1>Reviews:</h1>
+                    <h1>Reviews:</h1>
                     <% for(let review of campground.reviews) { %>
                         <div class="card mb-3 ">
                             <div class="card-body">
@@ -117,16 +120,30 @@
         </div>
     </div>
 
-    
-<!-- Back to Top Button -->
-<button id="backToTop" class="back-to-top" title="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
 
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
-<script>
-    const maptilerApiKey = '<%- process.env.MAPTILER_API_KEY %>';
-    const campgroundData = <%- JSON.stringify(campground) %>;
-</script>
-<script src="/javascripts/backToTop.js"></script>
-<script src="/javascripts/showPage.js"></script>
+    <script>
+        document.querySelector('.validated-form').addEventListener('submit', function (e) {
+            const rating = document.querySelector('input[name="review[rating]"]:checked')?.value;
+            const body = document.querySelector('#body').value.trim();
+
+            if (!rating) {
+                e.preventDefault();
+                alert('Please select a rating.');
+            } else if (!body) {
+                e.preventDefault();
+                alert('Please enter your review text.');
+            }
+        });
+    </script>
+
+    <script>
+        const maptilerApiKey = '<%- process.env.MAPTILER_API_KEY %>';
+        const campgroundData = <% - JSON.stringify(campground) %>;
+    </script>
+    <script src="/javascripts/backToTop.js"></script>
+    <script src="/javascripts/showPage.js"></script>
