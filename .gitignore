@@ -6,3 +6,9 @@ CLAUDE.md
 
 # Course material kept locally
 *.pdf
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
