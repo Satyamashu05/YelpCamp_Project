@@ -29,7 +29,8 @@ module.exports = defineConfig({
     reporter: [
         ['list'],
         ['html', { open: 'never', outputFolder: 'playwright-report' }],
-        ['json', { outputFile: 'test-results/results.json' }]
+        // Kept outside test-results/, which Playwright empties at the start of every run.
+        ['json', { outputFile: 'reports/results.json' }]
     ],
 
     use: {
