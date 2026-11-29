@@ -5,13 +5,16 @@
 // Start the database first with `npm run db:test:up` (see docker-compose.yml).
 // MapTiler and Cloudinary are replaced by stand-ins (tests/support/service-stubs.js),
 // so no API keys are needed.
+// With COVERAGE=1 (npm run test:coverage) the server records V8 code coverage.
 
+const path = require('node:path');
 const { defineConfig, devices } = require('@playwright/test');
 const {
     TEST_PORT, TEST_DB_URL, STUB_CONTROL_PORT, WEBKIT_PROXY_PORT, BASE_URL, WEBKIT_BASE_URL
 } = require('./tests/support/env');
 
 const API_TESTS = /.*\.api\.spec\.js$/;
+const COVERAGE_DIR = process.env.COVERAGE ? path.join(__dirname, 'coverage', 'tmp') : null;
 
 module.exports = defineConfig({
     testDir: './tests',
@@ -53,17 +56,21 @@ module.exports = defineConfig({
 
     webServer: [
         {
-            command: 'node --require ./tests/support/service-stubs.js app.js',
+            command: 'node --require ./tests/support/graceful-exit.js --require ./tests/support/service-stubs.js app.js',
             url: BASE_URL,
-            reuseExistingServer: !process.env.CI,
+            // A reused server would not record coverage for this run.
+            reuseExistingServer: !process.env.CI && !COVERAGE_DIR,
             timeout: 180_000,
+            // Stop with SIGTERM so the server exits normally (graceful-exit.js).
+            gracefulShutdown: { signal: 'SIGTERM', timeout: 15_000 },
             stdout: 'ignore',
             stderr: 'pipe',
             env: {
                 NODE_ENV: 'test',
                 PORT: String(TEST_PORT),
                 DB_URL: TEST_DB_URL,
-                STUB_CONTROL_PORT: String(STUB_CONTROL_PORT)
+                STUB_CONTROL_PORT: String(STUB_CONTROL_PORT),
+                ...(COVERAGE_DIR ? { NODE_V8_COVERAGE: COVERAGE_DIR } : {})
             }
         },
         {

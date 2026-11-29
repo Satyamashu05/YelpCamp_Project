@@ -79,7 +79,10 @@ Useful variations:
 npx playwright test --project=chromium     # one browser only
 npx playwright test tests/smoke.spec.js    # one file only
 npx playwright test --headed               # watch the browser while tests run
+npm run test:coverage                      # the suite with server code coverage
 ```
+
+`npm run test:coverage` records which server lines the tests run (V8 coverage, reported by c8) and writes `coverage/report/index.html`. Only server-side files are measured; the settings are in `.c8rc.json`.
 
 The test suite does not need a `.env` file or any API keys. Playwright starts its own copy of the app with:
 

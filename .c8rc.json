@@ -1,0 +1,17 @@
+{
+  "temp-directory": "coverage/tmp",
+  "report-dir": "coverage/report",
+  "reporter": ["text", "text-summary", "html", "json-summary"],
+  "all": true,
+  "include": [
+    "app.js",
+    "middleware.js",
+    "schema.js",
+    "cloudinary/**",
+    "controllers/**",
+    "models/**",
+    "routes/**",
+    "utils/**"
+  ],
+  "exclude": ["tests/**", "seeds/**", "public/**", "node_modules/**"]
+}
