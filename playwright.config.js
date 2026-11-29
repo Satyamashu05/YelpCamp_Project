@@ -11,6 +11,8 @@ const {
     TEST_PORT, TEST_DB_URL, STUB_CONTROL_PORT, WEBKIT_PROXY_PORT, BASE_URL, WEBKIT_BASE_URL
 } = require('./tests/support/env');
 
+const API_TESTS = /.*\.api\.spec\.js$/;
+
 module.exports = defineConfig({
     testDir: './tests',
 
@@ -38,10 +40,15 @@ module.exports = defineConfig({
     },
 
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-        { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+        // Browser tests: everything except *.api.spec.js, in three engines.
+        { name: 'chromium', testIgnore: API_TESTS, use: { ...devices['Desktop Chrome'] } },
+        { name: 'firefox', testIgnore: API_TESTS, use: { ...devices['Desktop Firefox'] } },
         // WebKit goes through a proxy that works around defect D26 (tests/support/webkit-proxy.js).
-        { name: 'webkit', use: { ...devices['Desktop Safari'], baseURL: WEBKIT_BASE_URL } }
+        { name: 'webkit', testIgnore: API_TESTS, use: { ...devices['Desktop Safari'], baseURL: WEBKIT_BASE_URL } },
+
+        // Request-level tests (*.api.spec.js) send HTTP requests straight to the
+        // server and open no browser, so they run once instead of per browser.
+        { name: 'api', testMatch: API_TESTS }
     ],
 
     webServer: [

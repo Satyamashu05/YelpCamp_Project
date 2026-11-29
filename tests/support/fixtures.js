@@ -31,6 +31,9 @@ const base = require('@playwright/test');
 const { BASE_URL } = require('./env');
 const { USERS, models, resetAndSeed, checkInvariants, disconnect } = require('./db');
 const { resetStubs, configureStubs, stubState } = require('./stubs');
+const { login } = require('./http');
+
+const pageErrorLog = new WeakMap();
 
 const test = base.test.extend({
     // Note the WebKit workaround in the report.
@@ -79,31 +82,30 @@ const test = base.test.extend({
         }
     }, { auto: true }],
 
-    pageErrors: [async ({ page }, use, testInfo) => {
+    // Records browser errors for every test that uses a page. Request-only
+    // tests never open a browser.
+    page: async ({ page }, use, testInfo) => {
         const errors = [];
+        pageErrorLog.set(page, errors);
         page.on('pageerror', err => errors.push({ kind: 'uncaught', message: err.message, url: page.url() }));
         page.on('console', msg => {
             if (msg.type() === 'error') errors.push({ kind: 'console', message: msg.text(), url: page.url() });
         });
-        await use(errors);
+        await use(page);
         if (errors.length) {
             await testInfo.attach('browser-errors.json', {
                 body: JSON.stringify(errors, null, 2),
                 contentType: 'application/json'
             });
         }
-    }, { auto: true }],
+    },
+
+    pageErrors: async ({ page }, use) => {
+        await use(pageErrorLog.get(page));
+    },
 
     loginAs: async ({ page }, use) => {
-        await use(async who => {
-            const user = typeof who === 'string' ? USERS[who] : who;
-            const response = await page.request.post('/login', {
-                form: { username: user.username, password: user.password }
-            });
-            if (new URL(response.url()).pathname === '/login') {
-                throw new Error(`Login failed for "${user.username}"`);
-            }
-        });
+        await use(who => login(page.request, who));
     }
 });
 
