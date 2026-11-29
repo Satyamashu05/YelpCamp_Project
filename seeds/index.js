@@ -1,35 +1,49 @@
+// 1. Require dotenv so we connect to the same database as app.js
+if (process.env.NODE_ENV !== "production") {
+    require('dotenv').config();
+}
+
 const mongoose = require('mongoose');
 const cities = require('./cities');
 const { descriptors, places } = require('./seedHelpers');
 const Campground = require('../models/campground');
 
-mongoose.connect('mongodb://127.0.0.1:27017/yelp-camp')
-    .then(() => console.log("Database connected"))
+// 2. Use the exact same connection logic as your app.js
+const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/yelp-camp';
+
+mongoose.connect(dbUrl)
+    .then(() => console.log(`Database connected for seeding: ${dbUrl}`))
     .catch((err) => console.log("Error connecting to mongoose,", err));
 
-const sample = array => array[Math.floor(Math.random() * array.length)]; //It generates random indexed elements
+const sample = array => array[Math.floor(Math.random() * array.length)];
 
 const seedDB = async () => {
+    // This wipes the old campgrounds
     await Campground.deleteMany({});
-    for (let i = 0; i < 300; i++) {
+    
+    for (let i = 0; i < 3; i++) {
         let random1000 = Math.floor(Math.random() * 1000);
-        let randPrice = Math.floor(Math.random() * 100), num = Math.random();
+        let randPrice = Math.floor(Math.random() * 100);
+        
         const city = new Campground({
-            author: '6883765312e85293dd2e4296',
+            // WARNING: Make sure this author ID actually exists in your current DB!
+            author: '6883765312e85293dd2e4296', 
             title: `${sample(descriptors)} ${sample(places)}`,
             location: `${cities[random1000].city}, ${cities[random1000].state}`,
-            geometry:{
-                type:'Point',
-                coordinates:[cities[random1000].longitude,cities[random1000].latitude]
+            geometry: {
+                type: 'Point',
+                coordinates: [cities[random1000].longitude, cities[random1000].latitude]
             },
             images: [
                 {
-                    url: 'https://res.cloudinary.com/djt66cfgl/image/upload/v1753900347/YelpCamp/dle0fxtdh404kawvv9bn.jpg',
-                    filename: 'YelpCamp/dle0fxtdh404kawvv9bn',   
+                    url: 'https://res.cloudinary.com/djt66cfgl/image/upload/v1753939180/YelpCamp/xlszh5qeyhap3u8ddf7x.jpg',
+                    // MATCH THIS TO THE URL!
+                    filename: 'YelpCamp/xlszh5qeyhap3u8ddf7x',   
                 },
                 {
-                    url: 'https://res.cloudinary.com/djt66cfgl/image/upload/v1753900351/YelpCamp/wtiwunh1rfgmw9ixmp9h.jpg',
-                    filename: 'YelpCamp/wtiwunh1rfgmw9ixmp9h',
+                    url: 'https://res.cloudinary.com/djt66cfgl/image/upload/v1753906370/YelpCamp/ouakg040vpsqphifjbbk.jpg',
+                    // MATCH THIS TO THE URL!
+                    filename: 'YelpCamp/ouakg040vpsqphifjbbk',
                 }
             ],
             price: randPrice,
@@ -40,5 +54,6 @@ const seedDB = async () => {
 }
 
 seedDB().then(() => {
+    console.log("Seeding complete. Closing connection.");
     mongoose.connection.close();
 })
