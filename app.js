@@ -42,7 +42,12 @@ app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'));
 app.use(sanitizeV5({ replaceWith: '_' }));
 
-app.use(helmet());  // Enable all helmet middleware first
+app.use(helmet({
+    crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: {
+        policy: "cross-origin"
+    }
+}));  // Enable all helmet middleware first
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -98,6 +103,7 @@ const connectSrcUrls = [
     "https://*.tiles.mapbox.com",
     "https://api.mapbox.com",
     "https://events.mapbox.com",
+    "https://cdn.jsdelivr.net", // Add this line!
 ];
 
 const fontSrcUrls = [
@@ -118,7 +124,7 @@ app.use(
                 "'self'",
                 "blob:",
                 "data:",
-                "https://res.cloudinary.com/djt66cfgl/", // Replace with your Cloudinary account
+                "https://res.cloudinary.com/", // Add this line back in!
                 "https://images.unsplash.com/",
                 "https://api.maptiler.com/",
                 "https://source.unsplash.com/",
