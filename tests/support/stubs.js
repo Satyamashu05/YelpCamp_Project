@@ -6,7 +6,9 @@
 //   await configureStubs({ cloudinary: { upload: 'timeout', timeoutMs: 2000 } });
 //   const { files, log } = await stubState();
 
-const STUB_URL = `http://127.0.0.1:${process.env.STUB_CONTROL_PORT || 3901}`;
+const { STUB_CONTROL_PORT } = require('./env');
+
+const STUB_URL = `http://127.0.0.1:${STUB_CONTROL_PORT}`;
 
 async function call(method, path, body) {
     const response = await fetch(`${STUB_URL}${path}`, {

@@ -7,12 +7,7 @@
 // so no API keys are needed.
 
 const { defineConfig, devices } = require('@playwright/test');
-
-const TEST_PORT = process.env.TEST_PORT || 3001;
-const STUB_CONTROL_PORT = process.env.STUB_CONTROL_PORT || 3901;
-const TEST_DB_URL = process.env.TEST_DB_URL
-    || 'mongodb://127.0.0.1:27018/yelp-camp-test';
-const BASE_URL = `http://localhost:${TEST_PORT}`;
+const { TEST_PORT, TEST_DB_URL, STUB_CONTROL_PORT, BASE_URL } = require('./tests/support/env');
 
 module.exports = defineConfig({
     testDir: './tests',
