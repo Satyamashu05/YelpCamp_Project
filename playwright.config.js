@@ -3,10 +3,13 @@
 // The suite starts its own copy of the app on TEST_PORT against a separate
 // test database, so running tests never touches development data.
 // Start the database first with `npm run db:test:up` (see docker-compose.yml).
+// MapTiler and Cloudinary are replaced by stand-ins (tests/support/service-stubs.js),
+// so no API keys are needed.
 
 const { defineConfig, devices } = require('@playwright/test');
 
 const TEST_PORT = process.env.TEST_PORT || 3001;
+const STUB_CONTROL_PORT = process.env.STUB_CONTROL_PORT || 3901;
 const TEST_DB_URL = process.env.TEST_DB_URL
     || 'mongodb://127.0.0.1:27018/yelp-camp-test';
 const BASE_URL = `http://localhost:${TEST_PORT}`;
@@ -43,7 +46,7 @@ module.exports = defineConfig({
     ],
 
     webServer: {
-        command: 'node app.js',
+        command: 'node --require ./tests/support/service-stubs.js app.js',
         url: BASE_URL,
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
@@ -52,7 +55,8 @@ module.exports = defineConfig({
         env: {
             NODE_ENV: 'test',
             PORT: String(TEST_PORT),
-            DB_URL: TEST_DB_URL
+            DB_URL: TEST_DB_URL,
+            STUB_CONTROL_PORT: String(STUB_CONTROL_PORT)
         }
     }
 });
