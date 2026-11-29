@@ -28,7 +28,9 @@
   "scripts": {
     "seed": "node seeds/index.js",
     "test": "playwright test",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "db:test:up": "docker compose up -d --wait",
+    "db:test:down": "docker compose down"
   },
   "keywords": [],
   "author": "",

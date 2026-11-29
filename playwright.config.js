@@ -2,12 +2,13 @@
 //
 // The suite starts its own copy of the app on TEST_PORT against a separate
 // test database, so running tests never touches development data.
+// Start the database first with `npm run db:test:up` (see docker-compose.yml).
 
 const { defineConfig, devices } = require('@playwright/test');
 
 const TEST_PORT = process.env.TEST_PORT || 3001;
 const TEST_DB_URL = process.env.TEST_DB_URL
-    || 'mongodb://127.0.0.1:27017/yelp-camp-test?directConnection=true';
+    || 'mongodb://127.0.0.1:27018/yelp-camp-test';
 const BASE_URL = `http://localhost:${TEST_PORT}`;
 
 module.exports = defineConfig({

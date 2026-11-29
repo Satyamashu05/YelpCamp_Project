@@ -1,0 +1,23 @@
+# MongoDB for the Playwright test suite.
+#
+#   npm run db:test:up     start it and wait until it is ready
+#   npm run db:test:down   stop it and delete its data
+#
+# It listens on port 27018 so it never collides with a development
+# MongoDB on 27017. Data is kept in memory (tmpfs), so every start
+# begins with an empty database.
+
+services:
+  mongo-test:
+    image: mongo:8.2
+    container_name: yelpcamp-mongo-test
+    ports:
+      - "27018:27017"
+    tmpfs:
+      - /data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
