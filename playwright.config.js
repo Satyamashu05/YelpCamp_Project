@@ -7,7 +7,9 @@
 // so no API keys are needed.
 
 const { defineConfig, devices } = require('@playwright/test');
-const { TEST_PORT, TEST_DB_URL, STUB_CONTROL_PORT, BASE_URL } = require('./tests/support/env');
+const {
+    TEST_PORT, TEST_DB_URL, STUB_CONTROL_PORT, WEBKIT_PROXY_PORT, BASE_URL, WEBKIT_BASE_URL
+} = require('./tests/support/env');
 
 module.exports = defineConfig({
     testDir: './tests',
@@ -38,21 +40,31 @@ module.exports = defineConfig({
     projects: [
         { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
         { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-        { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+        // WebKit goes through a proxy that works around defect D26 (tests/support/webkit-proxy.js).
+        { name: 'webkit', use: { ...devices['Desktop Safari'], baseURL: WEBKIT_BASE_URL } }
     ],
 
-    webServer: {
-        command: 'node --require ./tests/support/service-stubs.js app.js',
-        url: BASE_URL,
-        reuseExistingServer: !process.env.CI,
-        timeout: 180_000,
-        stdout: 'ignore',
-        stderr: 'pipe',
-        env: {
-            NODE_ENV: 'test',
-            PORT: String(TEST_PORT),
-            DB_URL: TEST_DB_URL,
-            STUB_CONTROL_PORT: String(STUB_CONTROL_PORT)
+    webServer: [
+        {
+            command: 'node --require ./tests/support/service-stubs.js app.js',
+            url: BASE_URL,
+            reuseExistingServer: !process.env.CI,
+            timeout: 180_000,
+            stdout: 'ignore',
+            stderr: 'pipe',
+            env: {
+                NODE_ENV: 'test',
+                PORT: String(TEST_PORT),
+                DB_URL: TEST_DB_URL,
+                STUB_CONTROL_PORT: String(STUB_CONTROL_PORT)
+            }
+        },
+        {
+            command: 'node tests/support/webkit-proxy.js',
+            url: WEBKIT_BASE_URL,
+            reuseExistingServer: !process.env.CI,
+            timeout: 180_000,
+            env: { TEST_PORT: String(TEST_PORT), WEBKIT_PROXY_PORT: String(WEBKIT_PROXY_PORT) }
         }
-    }
+    ]
 });

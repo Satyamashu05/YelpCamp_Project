@@ -21,12 +21,30 @@
 //
 // A test whose setup deliberately breaks an invariant can opt out:
 //   test.info().annotations.push({ type: 'invariants', description: 'off' });
+//
+// WebKit runs through a proxy that works around defect D26 (see
+// tests/support/webkit-proxy.js). Each WebKit test is annotated "workaround"
+// so the report says so, unless it talks to the app directly and says:
+//   { annotation: { type: 'webkit-proxy', description: 'off' } }
 
 const base = require('@playwright/test');
+const { BASE_URL } = require('./env');
 const { USERS, models, resetAndSeed, checkInvariants, disconnect } = require('./db');
 const { resetStubs, configureStubs, stubState } = require('./stubs');
 
 const test = base.test.extend({
+    // Note the WebKit workaround in the report.
+    workaroundNote: [async ({ browserName, baseURL }, use, testInfo) => {
+        const proxyOff = testInfo.annotations.some(a => a.type === 'webkit-proxy' && a.description === 'off');
+        if (browserName === 'webkit' && baseURL !== BASE_URL && !proxyOff) {
+            testInfo.annotations.push({
+                type: 'workaround',
+                description: 'D26: WebKit runs through a proxy that removes upgrade-insecure-requests'
+            });
+        }
+        await use();
+    }, { auto: true }],
+
     // Opens an extra browser context (a second user) with the same settings as
     // the main page. Closed automatically after the test.
     newContext: async ({ browser, baseURL }, use) => {
