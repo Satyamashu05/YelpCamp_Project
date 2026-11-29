@@ -13,6 +13,7 @@
 //   seed        the seeded users, campgrounds and review, with their ids
 //   loginAs     await loginAs('owner')  logs the page's browser context in
 //   pageErrors  uncaught script errors and console errors seen so far
+//   newContext  await newContext()  a separate browser for a second user
 //
 // A test that is known to expose a defect names it in an annotation, so the
 // failure in the report points to the bug report:
@@ -26,6 +27,18 @@ const { USERS, models, resetAndSeed, checkInvariants, disconnect } = require('./
 const { resetStubs, configureStubs, stubState } = require('./stubs');
 
 const test = base.test.extend({
+    // Opens an extra browser context (a second user) with the same settings as
+    // the main page. Closed automatically after the test.
+    newContext: async ({ browser, baseURL }, use) => {
+        const contexts = [];
+        await use(async (options = {}) => {
+            const context = await browser.newContext({ baseURL, ...options });
+            contexts.push(context);
+            return context;
+        });
+        for (const context of contexts) await context.close();
+    },
+
     // Close the database connection when the worker finishes.
     dbConnection: [async ({}, use) => {
         await use();
