@@ -12,6 +12,13 @@
                                 <img crossorigin="anonymous" class="d-block w-100" src="<%= img.url %>" alt="">
                             </div>
                             <% }) %>
+                        <% if(!campground.images.length) { %>
+                            <div class="carousel-item active">
+                                <img class="d-block w-100"
+                                    src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800&auto=format&fit=crop&q=60"
+                                    alt="Default campground image">
+                            </div>
+                            <% } %>
                     </div>
                     <% if(campground.images.length>1){ %>
                         <a class="carousel-control-prev" href="#carouselExampleControls" role="button"
@@ -143,7 +150,11 @@
 
     <script>
         const maptilerApiKey = '<%- process.env.MAPTILER_API_KEY %>';
-        const campgroundData = <% - JSON.stringify(campground) %>;
+        const campground = <%- JSON.stringify({
+            title: campground.title,
+            location: campground.location,
+            geometry: campground.geometry
+        }).replace(/</g, '\\u003c') %>;
     </script>
     <script src="/javascripts/backToTop.js"></script>
     <script src="/javascripts/showPage.js"></script>
