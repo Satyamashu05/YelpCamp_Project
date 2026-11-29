@@ -55,11 +55,14 @@ function postRegister(client, fields) {
     return client.post('/register', { form: fields, maxRedirects: 0 });
 }
 
-// The message on the app's error page, or the flash message on a normal page.
+const ENTITIES = { '&quot;': '"', '&#34;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>', '&amp;': '&' };
+
+// The message on the app's error page, or the flash message on a normal page,
+// as plain text (HTML entities decoded).
 function pageMessage(html) {
     const match = html.match(/<h4 class="alert-heading">\s*([\s\S]*?)\s*<\/h4>/)
         || html.match(/<div class="alert[^"]*"[^>]*>\s*([\s\S]*?)\s*<button/);
-    return match ? match[1].trim() : '';
+    return match ? match[1].trim().replace(/&(?:quot|#34|#39|lt|gt|amp);/g, e => ENTITIES[e]) : '';
 }
 
 // Server-response classes from the lecture: valid response, fault, exposure.
