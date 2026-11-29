@@ -30,6 +30,7 @@
     "seed": "node seeds/index.js",
     "test": "playwright test",
     "test:report": "playwright show-report",
+    "sessions:record": "node tests/session-replay/record-sessions.js",
     "db:test:up": "docker compose up -d --wait",
     "db:test:down": "docker compose down"
   },

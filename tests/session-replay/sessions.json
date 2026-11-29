@@ -1,0 +1,1630 @@
+{
+  "description": "User sessions recorded from the YelpCamp UI by tests/session-replay/record-sessions.js. Each session starts from the standard test seed. Passwords are masked as ***.",
+  "ids": {
+    "6b0c9f6defeb19000ec39a9d": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f6defeb19000ec39aa1": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f6defeb19000ec39aa4": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f6defeb19000ec39aa6": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f6eefeb19000ec39ab2": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f6eefeb19000ec39ab6": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f6eefeb19000ec39ab9": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f6eefeb19000ec39abb": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f70b3240fa9495e166e": {
+      "kind": "review",
+      "keys": [
+        "S02 loved the river walk"
+      ]
+    },
+    "6b0c9f71efeb19000ec39ac7": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f71efeb19000ec39acb": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f71efeb19000ec39ace": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f71efeb19000ec39ad0": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f72b3240fa9495e1682": {
+      "kind": "campground",
+      "keys": [
+        "S03 Maple Hollow"
+      ]
+    },
+    "6b0c9f73efeb19000ec39adc": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f73efeb19000ec39ae0": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f73efeb19000ec39ae3": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f73efeb19000ec39ae5": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f75b3240fa9495e16a4": {
+      "kind": "review",
+      "keys": [
+        "S04 quiet but no shade"
+      ]
+    },
+    "6b0c9f76efeb19000ec39af1": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f76efeb19000ec39af5": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f76efeb19000ec39af8": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f76efeb19000ec39afa": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f79b3240fa9495e16da": {
+      "kind": "review",
+      "keys": [
+        "S05 good value for money"
+      ]
+    },
+    "6b0c9f7aefeb19000ec39b06": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f7aefeb19000ec39b0a": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f7aefeb19000ec39b0d": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f7aefeb19000ec39b0f": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f7cefeb19000ec39b1b": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f7cefeb19000ec39b1f": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f7cefeb19000ec39b22": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f7cefeb19000ec39b24": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f7db3240fa9495e16fc": {
+      "kind": "campground",
+      "keys": [
+        "S07 Pop-up Camp"
+      ]
+    },
+    "6b0c9f7eefeb19000ec39b30": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f7eefeb19000ec39b34": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f7eefeb19000ec39b37": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f7eefeb19000ec39b39": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f81b3240fa9495e171b": {
+      "kind": "review",
+      "keys": [
+        "S08 too crowded at weekends"
+      ]
+    },
+    "6b0c9f82efeb19000ec39b45": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f82efeb19000ec39b49": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f82efeb19000ec39b4c": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f82efeb19000ec39b4e": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f85b3240fa9495e1738": {
+      "kind": "campground",
+      "keys": [
+        "S09 Twin Peaks"
+      ]
+    },
+    "6b0c9f86efeb19000ec39b5a": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f86efeb19000ec39b5e": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f86efeb19000ec39b61": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f86efeb19000ec39b63": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f88efeb19000ec39b6f": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f88efeb19000ec39b73": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f88efeb19000ec39b76": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f88efeb19000ec39b78": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f8ab3240fa9495e177f": {
+      "kind": "review",
+      "keys": [
+        "S11 amazing night sky"
+      ]
+    },
+    "6b0c9f8befeb19000ec39b84": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp One"
+      ]
+    },
+    "6b0c9f8befeb19000ec39b88": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Two"
+      ]
+    },
+    "6b0c9f8befeb19000ec39b8b": {
+      "kind": "campground",
+      "keys": [
+        "Seed Camp Three"
+      ]
+    },
+    "6b0c9f8befeb19000ec39b8d": {
+      "kind": "review",
+      "keys": [
+        "Lovely spot by the river."
+      ]
+    },
+    "6b0c9f8db3240fa9495e1798": {
+      "kind": "review",
+      "keys": [
+        "S12 decent for one night"
+      ]
+    }
+  },
+  "images": {
+    "YelpCamp/seed-1": {
+      "campground": "Seed Camp One",
+      "index": 0
+    },
+    "YelpCamp/seed-2": {
+      "campground": "Seed Camp One",
+      "index": 1
+    },
+    "YelpCamp/seed-3": {
+      "campground": "Seed Camp Two",
+      "index": 0
+    },
+    "YelpCamp/test-0001": {
+      "campground": "S03 Maple Hollow",
+      "index": 0
+    },
+    "YelpCamp/test-0002": {
+      "campground": "S09 Twin Peaks",
+      "index": 0
+    }
+  },
+  "sessions": [
+    {
+      "id": "S01",
+      "persona": "Guest browses two campgrounds and opens the login page",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f6defeb19000ec39a9d",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 304,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f6defeb19000ec39aa1",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "persona": "New user registers, reviews a campground and logs out",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/register",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/register",
+          "encoding": "form",
+          "body": {
+            "username": "hiker02",
+            "email": "hiker02@yelpcamp.test",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f6eefeb19000ec39ab2",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f6eefeb19000ec39ab2/reviews",
+          "encoding": "form",
+          "body": {
+            "review": {
+              "rating": "5",
+              "body": "S02 loved the river walk"
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f6eefeb19000ec39ab2"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f6eefeb19000ec39ab2",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "persona": "Owner creates a campground with a photo, then raises its price",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "owner",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/new",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds",
+          "encoding": "multipart",
+          "body": {
+            "campground": {
+              "title": "S03 Maple Hollow",
+              "location": "Portland, Oregon",
+              "price": "24",
+              "description": "Created in session S03."
+            }
+          },
+          "files": [
+            {
+              "name": "maple.jpg",
+              "type": "image/jpeg",
+              "size": 134
+            }
+          ],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f72b3240fa9495e1682"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f72b3240fa9495e1682",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f72b3240fa9495e1682/edit",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f72b3240fa9495e1682?_method=PUT",
+          "encoding": "multipart",
+          "body": {
+            "campground": {
+              "title": "S03 Maple Hollow",
+              "location": "Portland, Oregon",
+              "price": "28",
+              "description": "Created in session S03."
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f72b3240fa9495e1682"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f72b3240fa9495e1682",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "persona": "Reviewer reviews one campground and deletes an old review",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "reviewer",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f73efeb19000ec39ae3",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f73efeb19000ec39ae3/reviews",
+          "encoding": "form",
+          "body": {
+            "review": {
+              "rating": "3",
+              "body": "S04 quiet but no shade"
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f73efeb19000ec39ae3"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f73efeb19000ec39ae3",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f73efeb19000ec39ae0",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f73efeb19000ec39ae0/reviews/6b0c9f73efeb19000ec39ae5?_method=DELETE",
+          "encoding": "form",
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f73efeb19000ec39ae0"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f73efeb19000ec39ae0",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "persona": "Stranger tries to edit someone else's campground, then reviews it",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "stranger",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f76efeb19000ec39af1",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f76efeb19000ec39af1/edit",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f76efeb19000ec39af1"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f76efeb19000ec39af1",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f76efeb19000ec39af1/reviews",
+          "encoding": "form",
+          "body": {
+            "review": {
+              "rating": "4",
+              "body": "S05 good value for money"
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f76efeb19000ec39af1"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f76efeb19000ec39af1",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "persona": "Owner deletes a campground",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "owner",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f7aefeb19000ec39b0d",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f7aefeb19000ec39b0d?_method=DELETE",
+          "encoding": "form",
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "persona": "Guest is sent to login, then creates and deletes a campground",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/campgrounds/new",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/login"
+        },
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "stranger",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/new"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/new",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds",
+          "encoding": "multipart",
+          "body": {
+            "campground": {
+              "title": "S07 Pop-up Camp",
+              "location": "Portland, Oregon",
+              "price": "24",
+              "description": "Created in session S07."
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f7db3240fa9495e16fc"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f7db3240fa9495e16fc",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f7db3240fa9495e16fc?_method=DELETE",
+          "encoding": "form",
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "persona": "Reviewer mistypes the password, logs in, leaves a low rating",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "reviewer",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/login"
+        },
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "reviewer",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f7eefeb19000ec39b30",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f7eefeb19000ec39b30/reviews",
+          "encoding": "form",
+          "body": {
+            "review": {
+              "rating": "2",
+              "body": "S08 too crowded at weekends"
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f7eefeb19000ec39b30"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f7eefeb19000ec39b30",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "persona": "New user picks a taken name, registers, creates with two photos, removes one",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/register",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/register",
+          "encoding": "form",
+          "body": {
+            "username": "owner",
+            "email": "camper09@yelpcamp.test",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/register"
+        },
+        {
+          "method": "GET",
+          "path": "/register",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/register",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/register",
+          "encoding": "form",
+          "body": {
+            "username": "camper09",
+            "email": "camper09@yelpcamp.test",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/new",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds",
+          "encoding": "multipart",
+          "body": {
+            "campground": {
+              "title": "S09 Twin Peaks",
+              "location": "Portland, Oregon",
+              "price": "24",
+              "description": "Created in session S09."
+            }
+          },
+          "files": [
+            {
+              "name": "peak-1.jpg",
+              "type": "image/jpeg",
+              "size": 134
+            },
+            {
+              "name": "peak-2.png",
+              "type": "image/png",
+              "size": 70
+            }
+          ],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f85b3240fa9495e1738"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f85b3240fa9495e1738",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f85b3240fa9495e1738/edit",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f85b3240fa9495e1738?_method=PUT",
+          "encoding": "multipart",
+          "body": {
+            "campground": {
+              "title": "S09 Twin Peaks",
+              "location": "Portland, Oregon",
+              "price": "24",
+              "description": "Created in session S09."
+            },
+            "deleteImages": [
+              "YelpCamp/test-0001"
+            ]
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f85b3240fa9495e1738"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f85b3240fa9495e1738",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "persona": "Owner moves a campground's location",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "owner",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f86efeb19000ec39b5e",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f86efeb19000ec39b5e/edit",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f86efeb19000ec39b5e?_method=PUT",
+          "encoding": "multipart",
+          "body": {
+            "campground": {
+              "title": "Seed Camp Two",
+              "location": "Madison, Wisconsin",
+              "price": "40",
+              "description": "A seeded campground for testing."
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f86efeb19000ec39b5e"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f86efeb19000ec39b5e",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "persona": "Reviewer reviews the campground the owner deletes in S06",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "reviewer",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f88efeb19000ec39b76",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f88efeb19000ec39b76/reviews",
+          "encoding": "form",
+          "body": {
+            "review": {
+              "rating": "5",
+              "body": "S11 amazing night sky"
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f88efeb19000ec39b76"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f88efeb19000ec39b76",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "persona": "Stranger posts a review and then deletes it",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/login",
+          "encoding": "form",
+          "body": {
+            "username": "stranger",
+            "password": "***"
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f8befeb19000ec39b88",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f8befeb19000ec39b88/reviews",
+          "encoding": "form",
+          "body": {
+            "review": {
+              "rating": "3",
+              "body": "S12 decent for one night"
+            }
+          },
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f8befeb19000ec39b88"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f8befeb19000ec39b88",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "POST",
+          "path": "/campgrounds/6b0c9f8befeb19000ec39b88/reviews/6b0c9f8db3240fa9495e1798?_method=DELETE",
+          "encoding": "form",
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/campgrounds/6b0c9f8befeb19000ec39b88"
+        },
+        {
+          "method": "GET",
+          "path": "/campgrounds/6b0c9f8befeb19000ec39b88",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        },
+        {
+          "method": "GET",
+          "path": "/logout",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 302,
+          "location": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "encoding": null,
+          "body": null,
+          "files": [],
+          "status": 200,
+          "location": null
+        }
+      ]
+    }
+  ]
+}
