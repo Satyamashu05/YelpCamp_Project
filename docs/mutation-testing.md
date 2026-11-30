@@ -8,24 +8,24 @@ Tests that already fail on the original code (known defects) are not used to dec
 
 | File | Mutants | Killed | Timed out | Survived | Mutation score |
 | --- | --- | --- | --- | --- | --- |
-| middleware.js | 58 | 26 | 18 | 14 | 75.9% |
+| middleware.js | 58 | 32 | 18 | 8 | 86.2% |
 | schema.js | 23 | 20 | 0 | 3 | 87.0% |
-| **Total** | 81 | 46 | 18 | 17 | **79.0%** |
+| **Total** | 81 | 52 | 18 | 11 | **86.4%** |
 
 ## By kind of change
 
 | Mutator | Mutants | Detected | Survived |
 | --- | --- | --- | --- |
 | ArrayDeclaration | 1 | 0 | 1 |
-| ArrowFunction | 3 | 2 | 1 |
-| BlockStatement | 16 | 14 | 2 |
+| ArrowFunction | 3 | 3 | 0 |
+| BlockStatement | 16 | 15 | 1 |
 | BooleanLiteral | 4 | 4 | 0 |
 | CallExpression | 9 | 8 | 1 |
-| ConditionalExpression | 16 | 13 | 3 |
+| ConditionalExpression | 16 | 14 | 2 |
 | EqualityOperator | 1 | 1 | 0 |
 | MethodExpression | 3 | 3 | 0 |
 | ObjectLiteral | 11 | 9 | 2 |
-| StringLiteral | 17 | 10 | 7 |
+| StringLiteral | 17 | 13 | 4 |
 
 ## Surviving mutants
 
@@ -37,25 +37,29 @@ Tests that already fail on the original code (known defects) are not used to dec
 | middleware.js:16:9 | `if (req.session.returnTo) {` | ConditionalExpression: `false` | Covered by browser tests. After login the user always lands on /campgrounds instead of the page they wanted; E2E-06 and ATG-R02 check this, outside the request-level suites. |
 | middleware.js:16:31 | `if (req.session.returnTo) {` | BlockStatement: `{}` | Covered by browser tests. Same effect as the line above: the saved page is ignored; E2E-06 and ATG-R02 check it. |
 | middleware.js:25:62 | `const msg = error.details.map(el => el.message).join(',');` | StringLiteral: `""` | Equivalent. Joi stops at the first error (abortEarly), so there is only ever one message and the separator never appears. |
-| middleware.js:35:39 | `const msg = error.details.map(el => el.message).join(',');` | ArrowFunction: `() => undefined` | Gap. A rejected review shows an empty message; the review tests checked only the status code and the database, not the message. |
 | middleware.js:35:62 | `const msg = error.details.map(el => el.message).join(',');` | StringLiteral: `""` | Equivalent. Joi stops at the first error, so the separator never appears. |
 | middleware.js:54:5 | `console.log(req.params);` | CallExpression: `;` | Equivalent. Removes a console.log of the request parameters; nothing the user sees changes. |
-| middleware.js:56:9 | `if (!review) {` | ConditionalExpression: `false` | Gap. A review id that does not exist now crashes with a 500 instead of "Review not found"; no test used a review id that does not exist. |
-| middleware.js:56:18 | `if (!review) {` | BlockStatement: `{}` | Gap. Same as the line above: the not-found branch is skipped and the request crashes. |
-| middleware.js:57:19 | `req.flash('error', "Review not found.");` | StringLiteral: `""` | Gap. The "Review not found" message is lost; no test reached this branch. |
-| middleware.js:57:28 | `req.flash('error', "Review not found.");` | StringLiteral: `""` | Gap. The "Review not found" message is empty; no test reached this branch. |
-| middleware.js:58:29 | `return res.redirect('/campgrounds/${campid}');` | StringLiteral: `''` | Gap. The redirect after "Review not found" goes to an empty address; no test reached this branch. |
-| schema.js:14:51 | `const clean = sanitizeHtml(value, {` | ObjectLiteral: `{}` | Accepted difference. sanitize-html's defaults allow harmless tags such as <b> while still removing <script>, so "<b>bold</b>" is accepted (and escaped on display). BYP-V-17 deliberately accepts either outcome for tag symbols; deciding whether formatting tags should be refused is a requirement question. |
+| schema.js:14:51 | `const clean = sanitizeHtml(value, {` | ObjectLiteral: `{}` | Open question. sanitize-html's defaults allow harmless tags such as <b> while still removing <script>, so "<b>bold</b>" is accepted (and escaped on display). BYP-V-17 deliberately accepts either outcome for tag symbols; deciding whether formatting tags should be refused is a requirement question. |
 | schema.js:15:34 | `allowedTags: [],` | ArrayDeclaration: `["Stryker was here"]` | Equivalent. A list of allowed tags containing only a tag that does not exist allows no real tag, the same as the empty list. |
 | schema.js:18:80 | `if (clean !== value) return helpers.error('string.escapeHTML', { value })` | ObjectLiteral: `{}` | Equivalent. The message template uses {{#label}}, not the value passed in this object. |
 
 ## Analysis
 
-**Equivalent mutants.** Six surviving mutants cannot change what any user or test observes: two `join` separators (Joi reports only the first error), a removed `console.log`, the always-true `returnTo` check, and two changes inside the HTML filter that leave its behaviour the same. No test can kill an equivalent mutant, so the score with them excluded, 85.3% (64 of 75), is the fairer measure of the suite.
+**Score history.** The suite was measured three times.
+
+| Run | Detected | Survived | Score | What changed |
+| --- | --- | --- | --- | --- |
+| 1 | 74 | 7 | 91.4% | Inflated: 10 false kills from flaky tests (see the last paragraph) |
+| 2 | 64 | 17 | 79.0% | First clean run |
+| 3 | 70 | 11 | 86.4% | After adding tests for the 6 gaps run 2 found; the tables above are this run |
+
+**Equivalent mutants.** Six surviving mutants cannot change what any user or test observes: two `join` separators (Joi reports only the first error), a removed `console.log`, the always-true `returnTo` check, and two changes inside the HTML filter that leave its behaviour the same. No test can kill an equivalent mutant, so the score with them excluded, 93.3% (70 of 75), is the fairer measure of the suite.
 
 **Covered elsewhere.** Four survivors change the "return to the page you wanted after login" behaviour or the login-required message. The browser tests E2E-06 and ATG-R02 check both, but the mutation run uses only the request-level suites, which do not exercise them.
 
-**Gaps.** Six survivors showed real gaps in the request-level suites: no test checked the message shown when a review is rejected, and no test used a review id that does not exist. One more, the HTML filter's allowed tags, is a requirement question rather than a gap.
+**Gaps found and closed.** Run 2 left six survivors that were real gaps in the request-level suites: no test checked the message shown when a review is rejected, and no test used a review id that does not exist. BYP-V-11 now also checks the message, and AUTH-S7 and AUTH-S8 delete and edit a review that does not exist. In run 3 all six are killed, and no other mutant changed status.
 
-**A lesson from the first run.** The first full run reported 91.4%. Ten of its "kills" came from tests that failed at random: the parallel runs shared Playwright's output folder, and each run emptied it at start, deleting files the others were still writing. A survivor cannot be caused by a flaky test, but a false kill can, so flakiness only ever inflates a mutation score. After giving each run its own output folder, twelve parallel runs of the unmutated code passed cleanly, and the rerun above changed exactly those ten mutants from killed to survived.
+**Open question.** One survivor remains a requirement decision rather than a gap: whether harmless formatting tags such as `<b>` should be refused in titles (they are escaped on display either way).
+
+**A lesson from the first run.** The first run reported 91.4%. Ten of its "kills" came from tests that failed at random: the parallel runs shared Playwright's output folder, and each run emptied it at start, deleting files the others were still writing. A survivor cannot be caused by a flaky test, but a false kill can, so flakiness only ever inflates a mutation score. After giving each run its own output folder, twelve parallel runs of the unmutated code passed cleanly, and run 2 changed exactly those ten mutants from killed to survived.
 

@@ -13,7 +13,7 @@
   "middleware.js:57:19 \"\"": "Gap. The \"Review not found\" message is lost; no test reached this branch.",
   "middleware.js:57:28 \"\"": "Gap. The \"Review not found\" message is empty; no test reached this branch.",
   "middleware.js:58:29 ``": "Gap. The redirect after \"Review not found\" goes to an empty address; no test reached this branch.",
-  "schema.js:14:51 {}": "Accepted difference. sanitize-html's defaults allow harmless tags such as <b> while still removing <script>, so \"<b>bold</b>\" is accepted (and escaped on display). BYP-V-17 deliberately accepts either outcome for tag symbols; deciding whether formatting tags should be refused is a requirement question.",
+  "schema.js:14:51 {}": "Open question. sanitize-html's defaults allow harmless tags such as <b> while still removing <script>, so \"<b>bold</b>\" is accepted (and escaped on display). BYP-V-17 deliberately accepts either outcome for tag symbols; deciding whether formatting tags should be refused is a requirement question.",
   "schema.js:15:34 [\"Stryker was here\"]": "Equivalent. A list of allowed tags containing only a tag that does not exist allows no real tag, the same as the empty list.",
   "schema.js:18:80 {}": "Equivalent. The message template uses {{#label}}, not the value passed in this object."
 }
