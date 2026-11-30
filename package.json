@@ -33,6 +33,7 @@
     "test:coverage": "node tests/coverage/run-with-coverage.js",
     "test:mutation": "stryker run",
     "test:mutation:summary": "node tests/mutation/summarize-mutation.js",
+    "test:summary": "node tests/report/summarize-results.js",
     "sessions:record": "node tests/session-replay/record-sessions.js",
     "db:test:up": "docker compose up -d --wait",
     "db:test:down": "docker compose down"

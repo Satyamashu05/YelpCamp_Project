@@ -1,0 +1,6 @@
+{
+  "USD-3 S03 request 5 (POST /campgrounds), every value": {
+    "defects": ["D12"],
+    "reason": "The modified form created the campground under a slightly different title, so the session's later request for its edit page named a campground that does not exist; isAuthor then crashes on the missing record (500), as in BYP-V-15."
+  }
+}

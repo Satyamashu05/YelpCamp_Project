@@ -49,7 +49,7 @@ sudo env "PATH=$PATH" npx playwright install-deps webkit
 node app.js
 ```
 
-The app runs at http://localhost:3000.
+The app runs at <http://localhost:3000>.
 
 To fill the database with sample campgrounds, register a user in the app first, then run:
 
@@ -125,9 +125,26 @@ Stryker makes small changes (mutants) to `schema.js` and `middleware.js` and run
 
 Each mutant restarts the app, so if the project folder is on a slow or synced drive (for example OneDrive under WSL), run it from a copy on a local disk.
 
+## Results
+
+The documents in `docs/` record the official test run and what it found:
+
+| Document | Contents |
+| --- | --- |
+| `docs/test-summary.md` | Pass and fail rates overall, per browser and per technique; results that differ between browsers; failures grouped by defect; server code coverage |
+| `docs/test-cases.md` | Every test case with its technique and its result in each browser |
+| `docs/mutation-testing.md` | Mutation score of the validation and access-control code, and why each surviving mutant survived |
+
+To regenerate the first two after a run:
+
+```bash
+npm run test:coverage    # the whole suite, with server code coverage
+npm run test:summary     # writes docs/test-summary.md and docs/test-cases.md
+```
+
 ## Project structure
 
-```
+```text
 app.js                   Express app: middleware, sessions, routes, error handler
 routes/                  URL to controller mapping, with login and ownership checks
 controllers/             Request handlers for users, campgrounds and reviews
