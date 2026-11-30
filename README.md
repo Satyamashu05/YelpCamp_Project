@@ -133,6 +133,7 @@ The documents in `docs/` record the official test run and what it found:
 | --- | --- |
 | `docs/test-summary.md` | Pass and fail rates overall, per browser and per technique; results that differ between browsers; failures grouped by defect; server code coverage |
 | `docs/test-cases.md` | Every test case with its technique and its result in each browser |
+| `docs/bug-reports.md` | One report per defect found: severity, steps to reproduce, expected and actual result, cause and suggested fix |
 | `docs/mutation-testing.md` | Mutation score of the validation and access-control code, and why each surviving mutant survived |
 
 To regenerate the first two after a run:
