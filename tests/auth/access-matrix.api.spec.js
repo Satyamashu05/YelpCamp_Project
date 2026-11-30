@@ -201,4 +201,24 @@ test.describe('AUTH sessions', () => {
             expect(response.status()).toBeLessThan(500);
             expect(await User.countDocuments({ username: 'OWNER' }), 'look-alike account created').toBe(0);
         });
+
+    // AUTH-S7 and AUTH-S8 reach the "Review not found" branch of isReviewAuthor,
+    // which mutation testing showed no test exercised (docs/mutation-testing.md).
+    const missingReview = '64b000000000000000000000';
+    for (const [id, action, send] of [
+        ['AUTH-S7', 'deleting', (client, camp) => client.post(`/campgrounds/${camp}/reviews/${missingReview}?_method=DELETE`, { maxRedirects: 0 })],
+        ['AUTH-S8', 'editing', (client, camp) => client.post(`/campgrounds/${camp}/reviews/${missingReview}/edit?_method=PUT`, {
+            form: { 'review[rating]': '3', 'review[body]': 'Edited' }, maxRedirects: 0
+        })]
+    ]) {
+        test(`${id} ${action} a review that does not exist sends the user back with a message`, async ({ request, seed }) => {
+            await login(request, 'reviewer');
+            const camp = String(seed.campgrounds.two._id);
+            const response = await send(request, camp);
+            expect(response.status()).toBe(302);
+            expect(response.headers().location).toBe(`/campgrounds/${camp}`);
+            expect(pageMessage(await (await request.get(response.headers().location)).text())).toBe('Review not found.');
+            expect(await Review.countDocuments(), 'reviews').toBe(1);
+        });
+    }
 });

@@ -151,10 +151,11 @@ test.describe('BYP-V review form', () => {
     }
 
     for (const rating of ['-1', '5.01', '6', 'five']) {
-        test(`BYP-V-11 rating "${rating}" is rejected`, async ({ request, seed }) => {
+        test(`BYP-V-11 rating "${rating}" is rejected with a message`, async ({ request, seed }) => {
             const body = `Rating ${rating} review`;
             const response = await postReview(request, seed.campgrounds.one._id, { 'review[rating]': rating, 'review[body]': body });
             expect(response.status()).toBe(400);
+            expect(pageMessage(await response.text()), 'message naming the field').toContain('"review.rating"');
             expect(await Review.countDocuments({ body }), 'stored').toBe(0);
         });
     }
