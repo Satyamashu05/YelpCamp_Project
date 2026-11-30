@@ -1,0 +1,19 @@
+{
+  "middleware.js:9:19 \"\"": "Covered by a browser test. Only the login-required message is lost; E2E-06 checks that message, but the mutation run uses only the request-level suites.",
+  "middleware.js:9:28 \"\"": "Covered by a browser test. Only the login-required message is lost; E2E-06 checks that message, but the mutation run uses only the request-level suites.",
+  "middleware.js:16:9 true": "Equivalent. With no saved page, res.locals.returnTo becomes undefined, and loginUser already falls back to /campgrounds.",
+  "middleware.js:16:9 false": "Covered by browser tests. After login the user always lands on /campgrounds instead of the page they wanted; E2E-06 and ATG-R02 check this, outside the request-level suites.",
+  "middleware.js:16:31 {}": "Covered by browser tests. Same effect as the line above: the saved page is ignored; E2E-06 and ATG-R02 check it.",
+  "middleware.js:25:62 \"\"": "Equivalent. Joi stops at the first error (abortEarly), so there is only ever one message and the separator never appears.",
+  "middleware.js:35:39 () => undefined": "Gap. A rejected review shows an empty message; the review tests checked only the status code and the database, not the message.",
+  "middleware.js:35:62 \"\"": "Equivalent. Joi stops at the first error, so the separator never appears.",
+  "middleware.js:54:5 ;": "Equivalent. Removes a console.log of the request parameters; nothing the user sees changes.",
+  "middleware.js:56:9 false": "Gap. A review id that does not exist now crashes with a 500 instead of \"Review not found\"; no test used a review id that does not exist.",
+  "middleware.js:56:18 {}": "Gap. Same as the line above: the not-found branch is skipped and the request crashes.",
+  "middleware.js:57:19 \"\"": "Gap. The \"Review not found\" message is lost; no test reached this branch.",
+  "middleware.js:57:28 \"\"": "Gap. The \"Review not found\" message is empty; no test reached this branch.",
+  "middleware.js:58:29 ``": "Gap. The redirect after \"Review not found\" goes to an empty address; no test reached this branch.",
+  "schema.js:14:51 {}": "Accepted difference. sanitize-html's defaults allow harmless tags such as <b> while still removing <script>, so \"<b>bold</b>\" is accepted (and escaped on display). BYP-V-17 deliberately accepts either outcome for tag symbols; deciding whether formatting tags should be refused is a requirement question.",
+  "schema.js:15:34 [\"Stryker was here\"]": "Equivalent. A list of allowed tags containing only a tag that does not exist allows no real tag, the same as the empty list.",
+  "schema.js:18:80 {}": "Equivalent. The message template uses {{#label}}, not the value passed in this object."
+}

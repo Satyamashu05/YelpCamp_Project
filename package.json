@@ -31,6 +31,8 @@
     "test": "playwright test",
     "test:report": "playwright show-report",
     "test:coverage": "node tests/coverage/run-with-coverage.js",
+    "test:mutation": "stryker run",
+    "test:mutation:summary": "node tests/mutation/summarize-mutation.js",
     "sessions:record": "node tests/session-replay/record-sessions.js",
     "db:test:up": "docker compose up -d --wait",
     "db:test:down": "docker compose down"
@@ -41,6 +43,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@stryker-mutator/core": "^10.1.1",
     "c8": "^12.0.0"
   }
 }

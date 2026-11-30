@@ -114,6 +114,17 @@ To replay a failed test step by step:
 npx playwright show-trace test-results/<test-folder>/trace.zip
 ```
 
+### Mutation testing
+
+```bash
+npm run test:mutation            # about 25 minutes; needs the test database
+npm run test:mutation:summary    # writes docs/mutation-testing.md
+```
+
+Stryker makes small changes (mutants) to `schema.js` and `middleware.js` and runs the request-level bypass and access-control suites against each one, to measure how many faults those tests would catch. A mutant counts as killed only if a test that passes on the original code fails (`tests/mutation/run-focused-suite.js`), and several mutants run at once, each with its own ports and database. The full report is `reports/mutation/mutation.html`.
+
+Each mutant restarts the app, so if the project folder is on a slow or synced drive (for example OneDrive under WSL), run it from a copy on a local disk.
+
 ## Project structure
 
 ```
